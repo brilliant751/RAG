@@ -1,0 +1,111 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.example.rag.assistant</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>RAG Teaching Assistant</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor email="support@example.com" url="https://www.example.com">Example Team</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        <h2>RAG Teaching Assistant Plugin for IntelliJ IDEA</h2>
+        <p>An intelligent teaching assistant powered by Retrieval-Augmented Generation (RAG) and Large Language Models.</p>
+
+        <h3>Features:</h3>
+        <ul>
+            <li><b>Course-specific Q&A Chatbot:</b> Ask questions and get answers based on your course materials</li>
+            <li><b>Document Indexing:</b> Index course slides, PDFs, and documents for intelligent retrieval</li>
+            <li><b>Context-Aware Assistance:</b> Right-click code to ask questions with code context</li>
+            <li><b>Unit Test Generation:</b> Generate JUnit tests from natural language descriptions</li>
+            <li><b>Smart Git Commits:</b> Auto-generate meaningful commit messages from code changes</li>
+            <li><b>Code Analysis:</b> Explain code, suggest optimizations, and find potential issues</li>
+        </ul>
+
+        <h3>Setup:</h3>
+        <ol>
+            <li>Configure your OpenAI API key in Settings > Tools > RAG Assistant Plugin</li>
+            <li>Set the path to your course materials directory</li>
+            <li>Click "Index Documents" to process your course materials</li>
+            <li>Start asking questions!</li>
+        </ol>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    <depends>Git4Idea</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window -->
+        <toolWindow id="AssistantToolWindow"
+                    anchor="right"
+                    icon="AllIcons.General.User"
+                    factoryClass="com.example.plugin.AssistantToolWindow"/>
+
+        <!-- Settings Configuration -->
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.example.plugin.ui.PluginSettingsConfigurable"
+                id="com.example.plugin.settings"
+                displayName="RAG Assistant Plugin"/>
+
+        <!-- Application Service -->
+        <applicationService
+                serviceImplementation="com.example.plugin.config.PluginSettings"/>
+    </extensions>
+
+    <!-- Actions -->
+    <actions>
+        <!-- Editor Popup Menu Actions -->
+        <group id="RAGAssistant.EditorPopupMenu"
+               text="RAG Assistant"
+               popup="true"
+               icon="AllIcons.General.User">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+
+            <action id="RAGAssistant.AskAboutCode"
+                    class="com.example.plugin.actions.AskAboutCodeAction"
+                    text="Ask About This Code"
+                    description="Ask a question about the selected code"
+                    icon="AllIcons.Actions.Help"/>
+
+            <action id="RAGAssistant.ExplainCode"
+                    class="com.example.plugin.actions.ExplainCodeAction"
+                    text="Explain Code"
+                    description="Get an explanation of the selected code"
+                    icon="AllIcons.Actions.Preview"/>
+
+            <action id="RAGAssistant.OptimizeCode"
+                    class="com.example.plugin.actions.OptimizeCodeAction"
+                    text="Suggest Optimizations"
+                    description="Get optimization suggestions for the selected code"
+                    icon="AllIcons.Actions.Lightning"/>
+
+            <separator/>
+
+            <action id="RAGAssistant.GenerateUnitTest"
+                    class="com.example.plugin.actions.GenerateUnitTestAction"
+                    text="Generate Unit Tests"
+                    description="Generate unit tests for the selected code"
+                    icon="AllIcons.RunConfigurations.TestState.Run"/>
+        </group>
+
+        <!-- VCS Menu Actions -->
+        <action id="RAGAssistant.GenerateCommitMessage"
+                class="com.example.plugin.actions.GenerateCommitMessageAction"
+                text="Generate Commit Message"
+                description="Generate a Git commit message based on changes"
+                icon="AllIcons.Vcs.CommitNode">
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="first"/>
+        </action>
+    </actions>
+
+</idea-plugin>
